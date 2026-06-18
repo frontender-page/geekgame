@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GeekCoin Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="auth-modal" class="modal">
+        <div class="hk-card auth-card">
+            <h2>Создай профиль</h2>
+            <p>Придумай имя для своего крипто-хакера:</p>
+            <input type="text" id="username-input" placeholder="Крипто_Босс" maxlength="14">
+            <button id="login-btn" class="main-btn">Начать майнинг</button>
+        </div>
+    </div>
+
+    <div id="app" style="display: none;">
+        
+        <header class="hk-header">
+            <div class="top-row">
+                <div class="profile-badge">
+                    <span class="avatar-mini">👨‍💻</span>
+                    <span id="hud-name">Hacker</span>
+                </div>
+                <div class="level-status">
+                    <span>Уровень <span id="hud-level">1</span>/1000</span>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <span class="stat-title">За один клик</span>
+                    <span class="stat-value" style="color: #fff;">+<span id="stat-click">1</span> GC</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-title">Прибыль в секунду</span>
+                    <span class="stat-value" style="color: #f3ba2f;">+<span id="hud-ps">0</span> GC</span>
+                </div>
+            </div>
+
+            <div class="balance-area">
+                <div class="coin-icon-large">🪙</div>
+                <div id="hud-balance">0</div>
+            </div>
+
+            <div class="progress-section">
+                <div class="progress-bar-container">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <div class="progress-text">
+                    <span>Прогресс до следующего уровня</span>
+                    <span id="progress-digits">0 / 150</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="hk-viewport">
+            
+            <section id="tab-terminal" class="tab-content active">
+                <div class="tap-wrapper">
+                    <div class="hacker-mascot">
+                        <div class="mascot-bubble">Давай тапай, миллион уже близко!</div>
+                        <div class="mascot-body">👾💻</div>
+                    </div>
+
+                    <div id="main-tap-btn" class="coin-trigger">
+                        <div class="coin-inner">
+                            <span>GEEK</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="boost-zone">
+                    <button id="upgrade-click-btn" class="boost-card">
+                        <div class="boost-info">
+                            <span class="boost-name">Прокачать Клик (Max 999)</span>
+                            <span class="boost-cost">🪙 <span id="click-upgrade-cost">50</span> GC</span>
+                        </div>
+                        <div class="boost-lvl">Ур. <span id="click-power-view">1</span></div>
+                    </button>
+                </div>
+            </section>
+
+            <section id="tab-market" class="tab-content">
+                <div class="market-tabs">
+                    <button class="market-sub-btn active" data-sub="sub-realestate">Виллы</button>
+                    <button class="market-sub-btn" data-sub="sub-crypto">Биржа</button>
+                    <button class="market-sub-btn" data-sub="sub-business">Бизнес</button>
+                </div>
+
+                <div id="sub-realestate" class="market-pane active">
+                    <div class="hk-grid" id="realestate-list"></div>
+                </div>
+
+                <div id="sub-crypto" class="market-pane">
+                    <div class="crypto-list" id="crypto-list"></div>
+                </div>
+
+                <div id="sub-business" class="market-pane">
+                    <div class="hk-grid" id="business-list"></div>
+                </div>
+            </section>
+
+            <section id="tab-rating" class="tab-content">
+                <div class="leaderboard-card">
+                    <h3>Зал славы GeekCoin</h3>
+                    <p class="leaderboard-desc">Список самых богатых игроков</p>
+                    <div class="table-scroller">
+                        <table class="hk-table">
+                            <thead>
+                                <tr>
+                                    <th>Место</th>
+                                    <th>Игрок</th>
+                                    <th>Капитал</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rating-rows"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <nav class="hk-navbar">
+            <button class="nav-item active" data-tab="tab-terminal">
+                <span class="nav-icon">🪙</span>
+                <span class="nav-text">Майнинг</span>
+            </button>
+            <button class="nav-item" data-tab="tab-market" id="nav-market-btn">
+                <span class="nav-icon">🛍️</span>
+                <span class="nav-text">Рынок [Ур.3]</span>
+            </button>
+            <button class="nav-item" data-tab="tab-rating" id="nav-rating-btn">
+                <span class="nav-icon">🏆</span>
+                <span class="nav-text">Рейтинг [Ур.7]</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

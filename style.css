@@ -1,0 +1,422 @@
+:root {
+    --bg-main: #15161c;
+    --bg-card: #21242c;
+    --bg-input: #191b22;
+    --accent-gold: #f3ba2f;
+    --accent-orange: #ff7a00;
+    --text-white: #ffffff;
+    --text-gray: #8b8e99;
+    --bar-gradient: linear-gradient(90deg, #ff9900 0%, #f3ba2f 100%);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+body {
+    background-color: #000000;
+    color: var(--text-white);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+}
+
+/* Оболочка под мобильный телефон */
+#app {
+    background-color: var(--bg-main);
+    width: 100%;
+    max-width: 480px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 0 0 30px rgba(0,0,0,0.8);
+}
+
+/* Модалка */
+.modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+.hk-card {
+    background: var(--bg-card);
+    border-radius: 24px;
+    padding: 24px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+.auth-card h2 { margin-bottom: 10px; font-size: 1.6rem; }
+.auth-card p { color: var(--text-gray); margin-bottom: 20px; font-size: 0.95rem;}
+.auth-card input {
+    width: 100%;
+    background: var(--bg-input);
+    border: 2px solid #2d313e;
+    border-radius: 16px;
+    padding: 14px;
+    color: #fff;
+    font-size: 1.1rem;
+    outline: none;
+    text-align: center;
+    margin-bottom: 20px;
+}
+.auth-card input:focus { border-color: var(--accent-gold); }
+
+.main-btn {
+    background: var(--bar-gradient);
+    border: none;
+    border-radius: 16px;
+    color: #000;
+    font-weight: bold;
+    font-size: 1.1rem;
+    padding: 14px 28px;
+    width: 100%;
+    cursor: pointer;
+}
+
+/* Хедер */
+.hk-header {
+    background: #1c1d24;
+    padding: 16px;
+    border-bottom-left-radius: 28px;
+    border-bottom-right-radius: 28px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+.top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.profile-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #272a35;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+.level-status {
+    font-size: 0.9rem;
+    color: var(--accent-gold);
+    font-weight: bold;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 14px;
+}
+.stat-box {
+    background: var(--bg-card);
+    padding: 10px;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.stat-title { font-size: 0.75rem; color: var(--text-gray); margin-bottom: 2px; }
+.stat-value { font-size: 0.95rem; font-weight: bold; }
+
+.balance-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0;
+}
+.coin-icon-large { font-size: 2.4rem; }
+#hud-balance {
+    font-size: 2.6rem;
+    font-weight: 900;
+    color: #fff;
+}
+
+/* Линия опыта */
+.progress-section { width: 100%; }
+.progress-bar-container {
+    background: #2d313e;
+    height: 12px;
+    border-radius: 6px;
+    overflow: hidden;
+    width: 100%;
+}
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--bar-gradient);
+    border-radius: 6px;
+    transition: width 0.3s;
+}
+.progress-text {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--text-gray);
+    margin-top: 5px;
+}
+
+/* Рабочая область табов */
+.hk-viewport {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    padding-bottom: 90px; /* Чтобы не перекрывало нижний навибар */
+}
+.tab-content { display: none; height: 100%; }
+.tab-content.active { display: block; }
+
+/* Экран клика */
+.tap-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 75%;
+}
+.hacker-mascot {
+    text-align: center;
+    margin-bottom: 20px;
+}
+.mascot-bubble {
+    background: #fff;
+    color: #000;
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-bottom: 8px;
+    position: relative;
+}
+.mascot-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -6px; left: 50%;
+    transform: translateX(-50%);
+    border-width: 6px 6px 0;
+    border-style: solid;
+    border-color: #fff transparent;
+}
+.mascot-body { font-size: 3rem; }
+
+/* Сама монета в стиле Hamster */
+.coin-trigger {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #ffd466 0%, #b8860b 100%);
+    box-shadow: 0 15px 30px rgba(243, 186, 47, 0.2), inset 0 -8px 15px rgba(0,0,0,0.4), inset 0 8px 15px rgba(255,255,255,0.4);
+    padding: 14px;
+    cursor: pointer;
+    transition: transform 0.05s;
+}
+.coin-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #1c1d24;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px dashed var(--accent-gold);
+}
+.coin-inner span {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--accent-gold);
+    letter-spacing: 2px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+.coin-trigger:active {
+    transform: scale(0.94);
+}
+
+/* Бусты */
+.boost-zone {
+    height: 25%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.boost-card {
+    background: var(--bg-card);
+    border: 1px solid #2d313e;
+    width: 100%;
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff;
+    cursor: pointer;
+}
+.boost-info { text-align: left; }
+.boost-name { display: block; font-size: 0.95rem; font-weight: bold; }
+.boost-cost { display: block; font-size: 0.9rem; color: var(--accent-gold); margin-top: 4px; font-weight: bold; }
+.boost-lvl { font-weight: bold; color: var(--text-gray); }
+.boost-card:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Под-табы рынка */
+.market-tabs {
+    display: flex;
+    background: #1c1d24;
+    padding: 6px;
+    border-radius: 14px;
+    gap: 5px;
+    margin-bottom: 16px;
+}
+.market-sub-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--text-gray);
+    padding: 10px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    border-radius: 10px;
+    cursor: pointer;
+}
+.market-sub-btn.active {
+    background: var(--bg-card);
+    color: #fff;
+}
+.market-pane { display: none; }
+.market-pane.active { display: block; }
+
+/* Карточки Маркета */
+.hk-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+.item-card {
+    background: var(--bg-card);
+    border-radius: 20px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid #2d313e;
+}
+.item-pic {
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    background: var(--bg-main);
+    border-radius: 14px;
+    margin-bottom: 10px;
+}
+.item-card h4 { font-size: 0.9rem; margin-bottom: 4px; line-height: 1.2; height: 34px; overflow: hidden;}
+.item-card p { font-size: 0.75rem; color: var(--text-gray); margin-bottom: 10px; }
+.item-profit { font-size: 0.75rem; color: var(--accent-gold); font-weight: bold; margin-bottom: 8px;}
+.buy-block {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #2d313e;
+    padding-top: 8px;
+}
+.price-tag { font-size: 0.85rem; font-weight: bold; color: #fff; }
+.buy-mini-btn {
+    background: #2581e6;
+    border: none;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+.buy-mini-btn:disabled { background: #3b4255; color: #777; cursor: not-allowed; }
+
+/* Крипта (Биржа) */
+.crypto-row {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 12px;
+    border: 1px solid #2d313e;
+}
+.crypto-top { display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 8px; }
+.chart-box {
+    height: 45px;
+    background: var(--bg-main);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    padding: 4px;
+}
+.crypto-bottom { display: flex; justify-content: space-between; align-items: center; }
+.crypto-wallet { font-size: 0.8rem; color: var(--text-gray); }
+.crypto-btns { display: flex; gap: 8px; }
+.c-btn { border: none; padding: 6px 14px; border-radius: 8px; font-weight: bold; font-size: 0.8rem; cursor: pointer; }
+.c-btn.buy { background: #00b050; color: #fff; }
+.c-btn.sell { background: #ff3b30; color: #fff; }
+
+/* Рейтинг */
+.leaderboard-card h3 { font-size: 1.3rem; margin-bottom: 4px; }
+.leaderboard-desc { font-size: 0.85rem; color: var(--text-gray); margin-bottom: 16px; }
+.table-scroller { overflow-y: auto; }
+.hk-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; text-align: left;}
+.hk-table th { color: var(--text-gray); font-size: 0.8rem; padding: 10px; border-bottom: 1px solid #2d313e; }
+.hk-table td { padding: 12px 10px; border-bottom: 1px solid #2d313e; }
+.hk-table tr.my-row { background: rgba(243, 186, 47, 0.08); color: var(--accent-gold); font-weight: bold; }
+
+/* Фиксированная нижняя панель навигации Telegram Mini App */
+.hk-navbar {
+    position: absolute;
+    bottom: 0; left: 0; width: 100%;
+    height: 75px;
+    background: #1c1d24;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid #2d313e;
+    z-index: 100;
+}
+.nav-item {
+    background: transparent;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--text-gray);
+    cursor: pointer;
+    width: 30%;
+}
+.nav-icon { font-size: 1.4rem; margin-bottom: 4px; }
+.nav-text { font-size: 0.75rem; font-weight: 500; }
+.nav-item.active { color: var(--accent-gold); }
+.nav-item:disabled { opacity: 0.3; cursor: not-allowed; }
+
+/* Летящие цифры тапа */
+.tap-pop {
+    position: fixed;
+    pointer-events: none;
+    color: #fff;
+    font-size: 1.4rem;
+    font-weight: 800;
+    animation: fadeAndRise 0.6s ease-out forwards;
+    z-index: 1000;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+@keyframes fadeAndRise {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-50px) scale(0.8); opacity: 0; }
+}
